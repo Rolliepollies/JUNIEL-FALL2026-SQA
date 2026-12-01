@@ -1,0 +1,102 @@
+{
+  "seed": 5710,
+  "property_rounds": 200,
+  "robustness_rounds": 300,
+  "functions_fuzzed": [
+    "readYAMLAsStr",
+    "checkParseError",
+    "loadMultiYAML",
+    "getSingleDict4MultiDocs",
+    "checkIfValidK8SYaml",
+    "checkIfWeirdYAML",
+    "getKeyRecursively",
+    "getValuesRecursively",
+    "getValsFromKey",
+    "keyMiner",
+    "runScanner",
+    "constructHelmString"
+  ],
+  "property_failures": [],
+  "robustness_bugs": [
+    {
+      "phase": "robustness",
+      "function": "constructHelmString",
+      "exception": "ValueError",
+      "message": "not enough values to unpack (expected 3, got 2)",
+      "location": "graphtaint.py:23",
+      "input": "{'kind': 0, 'metadata': 'name'}"
+    },
+    {
+      "phase": "robustness",
+      "function": "runScanner",
+      "exception": "UnboundLocalError",
+      "message": "cannot access local variable 'sarif_json' where it is not associated with a value",
+      "location": "scanner.py:739",
+      "input": "empty directory"
+    },
+    {
+      "phase": "robustness",
+      "function": "checkIfWeirdYAML",
+      "exception": "TypeError",
+      "message": "argument of type 'int' is not iterable",
+      "location": "parser.py:119",
+      "input": "136310"
+    },
+    {
+      "phase": "robustness",
+      "function": "getSingleDict4MultiDocs",
+      "exception": "TypeError",
+      "message": "'int' object is not iterable",
+      "location": "parser.py:468",
+      "input": "136310"
+    },
+    {
+      "phase": "robustness",
+      "function": "constructHelmString",
+      "exception": "TypeError",
+      "message": "cannot unpack non-iterable int object",
+      "location": "graphtaint.py:23",
+      "input": "136310"
+    },
+    {
+      "phase": "robustness",
+      "function": "constructHelmString",
+      "exception": "TypeError",
+      "message": "can only concatenate str (not \"float\") to str",
+      "location": "graphtaint.py:25",
+      "input": "{'': None, 3.5: 'name', True: None}"
+    },
+    {
+      "phase": "robustness",
+      "function": "keyMiner",
+      "exception": "RecursionError",
+      "message": "maximum recursion depth exceeded while calling a Python object",
+      "location": "parser.py:135",
+      "input": "<dict nested too deep to print>, {'k4': {'k3': {'k2': {'k1': {'k0': {'leaf': 'x'}}}}}}"
+    },
+    {
+      "phase": "robustness",
+      "function": "getKeyRecursively",
+      "exception": "RecursionError",
+      "message": "maximum recursion depth exceeded while calling a Python object",
+      "location": "parser.py:158",
+      "input": "<dict nested too deep to print>"
+    },
+    {
+      "phase": "robustness",
+      "function": "getValuesRecursively",
+      "exception": "RecursionError",
+      "message": "maximum recursion depth exceeded while calling a Python object",
+      "location": "parser.py:176",
+      "input": "<dict nested too deep to print>"
+    },
+    {
+      "phase": "robustness",
+      "function": "getValsFromKey",
+      "exception": "RecursionError",
+      "message": "maximum recursion depth exceeded while calling a Python object",
+      "location": "parser.py:219",
+      "input": "<dict nested too deep to print>, {'k4': {'k3': {'k2': {'k1': {'k0': {'leaf': 'x'}}}}}}"
+    }
+  ]
+}
