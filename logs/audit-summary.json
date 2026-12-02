@@ -1,0 +1,56 @@
+{
+  "source": "GitHub Actions run 46745388580 (main, merge of PR #4)",
+  "run_id": "d71adc9ad6d5404fac0665fd444b57de",
+  "first_timestamp_utc": "2026-12-01T21:08:15.566958+00:00",
+  "last_timestamp_utc": "2026-12-01T21:08:18.784795+00:00",
+  "total_records": 22103,
+  "records_by_status": {
+    "returned": 10012,
+    "exhausted": 4006,
+    "error": 8085
+  },
+  "records_by_function": {
+    "readYAMLAsStr": 500,
+    "checkParseError": 1504,
+    "loadMultiYAML": 1004,
+    "getSingleDict4MultiDocs": 1004,
+    "getKeyRecursively": 4105,
+    "getValuesRecursively": 5986,
+    "checkIfValidK8SYaml": 504,
+    "checkIfWeirdYAML": 504,
+    "getValsFromKey": 3201,
+    "keyMiner": 3791
+  },
+  "errors_by_function_and_exception": [
+    {
+      "function": "checkIfWeirdYAML",
+      "exception_type": "TypeError",
+      "count": 93
+    },
+    {
+      "function": "getKeyRecursively",
+      "exception_type": "RecursionError",
+      "count": 1980
+    },
+    {
+      "function": "getSingleDict4MultiDocs",
+      "exception_type": "TypeError",
+      "count": 72
+    },
+    {
+      "function": "getValsFromKey",
+      "exception_type": "RecursionError",
+      "count": 1980
+    },
+    {
+      "function": "getValuesRecursively",
+      "exception_type": "RecursionError",
+      "count": 1980
+    },
+    {
+      "function": "keyMiner",
+      "exception_type": "RecursionError",
+      "count": 1980
+    }
+  ]
+}
